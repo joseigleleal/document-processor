@@ -64,7 +64,7 @@ Este servicio recibe eventos de creación de documentos (simulando triggers de C
 Ejecuta el siguiente comando en tu terminal para simular un evento:
 
 ```bash
-curl -X POST http://127.0.0 \
+curl -X POST http://127.0.0.1:8000/process \
      -H "Content-Type: application/json" \
      -d '{
  "event_id": "evt-123",
@@ -87,7 +87,7 @@ Si ejecutas el mismo comando una segunda vez, el servicio responderá con un err
 Simula el bloqueo de un archivo sospechoso basándose en el nombre:
 
 ```bash
-curl -X POST http://127.0.0 \
+curl -X POST http://127.0.0.1:8000/process \
      -H "Content-Type: application/json" \
      -d '{
  "event_id": "test-evt-003",
