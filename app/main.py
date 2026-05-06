@@ -12,8 +12,10 @@ async def process_document(event: DocumentEvent):
         raise HTTPException(status_code=409, detail=f"Documento {event.document_id} ya fue procesado")
 
     # 2. Seguridad (Model Armor)
-    if not SecurityService.validate_content(event.object_name):
-        raise HTTPException(status_code=400, detail="Contenido bloqueado por políticas de seguridad")
+    is_safe, reason = SecurityService.validate_content(event.object_name)
+    if not is_safe:
+        print(f"⚠️ BLOQUEO DE SEGURIDAD: Documento {event.document_id} rechazado por: {reason}")
+        raise HTTPException(status_code=400, detail=reason)
 
     # 3. Procesamiento
     result = GeminiService.mock_process(event.document_id)

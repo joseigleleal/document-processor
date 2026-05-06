@@ -83,6 +83,42 @@ Si ejecutas el mismo comando una segunda vez, el servicio responderá con un err
 
 ---
 
+### 3. Prueba de Seguridad (Model Armor)
+Simula el bloqueo de un archivo sospechoso basándose en el nombre:
+
+```bash
+curl -X POST http://127.0.0 \
+     -H "Content-Type: application/json" \
+     -d '{
+ "event_id": "test-evt-003",
+ "document_id": "test-doc-003",
+ "bucket": "test-bucket",
+ "object_name": "malware_virus_detect.pdf",
+ "content_type": "application/pdf",
+ "created_at": "2026-05-05T10:00:00Z"
+}'
+```
+> **Respuesta esperada:** `400 Bad Request` indicando el bloqueo por seguridad.
+
+---
+
+## 🛡️ Manejo de Errores y Observabilidad
+
+El servicio implementa validaciones proactivas para asegurar la integridad de la operación:
+
+
+| Código HTTP | Escenario | Resultado |
+| :--- | :--- | :--- |
+| **200 OK** | Éxito | Procesa el documento y devuelve la extracción. |
+| **400 Bad Request** | Seguridad | Bloquea archivos con nombres sospechosos (Simulación Model Armor). |
+| **409 Conflict** | Idempotencia | Detecta si el `document_id` ya fue procesado previamente. |
+| **422 Unprocessable** | Esquema | Error en el formato JSON enviado (Validación Pydantic). |
+
+Cada error genera un log detallado en la consola, facilitando la integración con **Cloud Logging** en entornos productivos.
+
+---
+
+
 ## ☁️ Diseño de Arquitectura (GCP)
 
 Para detalles sobre cómo escalar esta solución a un entorno productivo usando **Eventarc, Pub/Sub, Cloud Run y Vertex AI**, consulta el archivo [ARCHITECTURE.md](./ARCHITECTURE.md).

@@ -22,8 +22,10 @@ class GeminiService:
 
 class SecurityService:
     @staticmethod
-    def validate_content(object_name: str) -> bool:
-        # Simulación simple de Model Armor
-        # Si el nombre del archivo contiene "virus" o "hack", lo bloqueamos
+    def validate_content(object_name: str):
         forbidden_keywords = ["virus", "malware", "hack"]
-        return not any(word in object_name.lower() for word in forbidden_keywords)
+        for word in forbidden_keywords:
+            if word in object_name.lower():
+                # Devolvemos el motivo del bloqueo
+                return False, f"Palabra prohibida detectada: {word}"
+        return True, None
